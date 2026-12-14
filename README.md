@@ -1,236 +1,50 @@
-# FastAPI React Admin
+# Nexkit
 
-A modern admin dashboard built with FastAPI and React, featuring role-based authentication, user management, and a clean UI.
+一个**极简、纯静态**的 Next.js 网站模板：落地页、文档（类 VitePress）、博客、价格、FAQ、纯视觉的登录/注册页和控制台演示，内置**多语言**与**深浅色模式**。UI 与动效参考 Makerkit 的 `next-supabase-saas-kit`，但去掉了数据库、认证、支付等所有后端功能。
 
-## Screenshots
+A minimal, static Next.js starter — landing page, docs, blog, pricing, FAQ, auth & dashboard mockups, i18n and dark mode. No database, no backend.
 
-### Login Page
-![Login Page](screenshots/login.png)
-*Clean and modern login interface with email and password authentication*
+## 快速开始
 
-### Registration Page
-![Registration Page](screenshots/register.png)
-*User registration form with all necessary fields*
-
-### Admin Dashboard
-![Admin Dashboard](screenshots/admin.png)
-*Admin dashboard with user management and statistics*
-
-### Admin Dashboard (Dark Mode)
-![Admin Dashboard Dark](screenshots/admin_dark.png)
-*Dark mode version of the admin dashboard for better visibility in low-light conditions*
-
-### User Dashboard
-![User Dashboard](screenshots/user.png)
-*Regular user dashboard with limited permissions*
-
-## Default Login Credentials
-
-### Admin Account
-- Username: admin
-- Password: 123456
-
-### Regular User Account
-- Username: user
-- Password: 123456
-
-## Features
-
-- Role-based authentication (Admin/User)
-- User management (CRUD operations)
-- Dark/Light mode support
-- Responsive design
-- Secure password hashing
-- JWT token authentication
-- PostgreSQL database
-
-## Prerequisites
-
-### Backend
-- Python 3.11+
-- PostgreSQL
-- FastAPI
-- SQLAlchemy
-
-### Frontend
-- Node.js 18+
-- React 18
-- TypeScript
-- Vite
-
-## Local Development Setup
-
-1. Clone the repository
-2. Set up the database:
-   ```sql
-   CREATE DATABASE fastapi_db;
-   ```
-
-3. Backend setup:
-   ```bash
-   cd backend
-   python -m venv venv
-   source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-   pip install -r requirements.txt
-   uvicorn main:app --reload --port 5000
-   ```
-
-4. Frontend setup:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-
-5. Access the application:
-   - Frontend: http://localhost:5173
-   - Backend API: http://localhost:5000
-
-## Docker Setup
-
-1. Build and run with Docker Compose:
-   ```bash
-   docker-compose up --build
-   ```
-
-2. Access the application:
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:5000
-
-## Database Configuration
-
-### Local Development
-```
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/fastapi_db
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # 静态导出到 out/
+npm run preview    # 本地预览 out/
+npm run typecheck
 ```
 
-### Docker Environment
-```
-DATABASE_URL=postgresql://postgres:postgres@db:5432/fastapi_db
-```
+## 特点
 
-## 功能特点
+- **依赖极少**：运行时只有 `next`、`react`、`react-dom`、`marked`（Markdown 仅在构建时解析）；开发依赖只有 Tailwind CSS v4、`tw-animate-css`、TypeScript
+- **纯静态导出**：`output: 'export'`，可部署到 Vercel / Netlify / Cloudflare Pages / GitHub Pages / Nginx
+- **多语言**：`/en/...`、`/zh/...` 路由前缀，带类型的词典，无 i18n 库；首次访问按浏览器语言自动跳转并记住选择
+- **深浅色**：浅色 / 深色 / 跟随系统，`<head>` 内联脚本保证无闪烁，切换带 View Transition 过渡
+- **动效**：入场动画、滚动显现、价格切换动画、SVG 图表绘制、下拉菜单缩放滑入，全部遵循 `prefers-reduced-motion`
+- **零 UI 库**：Button、Dropdown、Tile、图标等都是手写的小组件
 
-- 🔐 JWT 身份认证
-- 👥 用户管理
-- 🎨 现代化 React UI
-- 🚀 FastAPI 后端
-- 🐳 Docker 支持
-- 🔄 基于角色的访问控制
+## 目录
 
-## 安装说明
-
-### 环境要求
-
-- Python 3.11+
-- Node.js 20+
-- PostgreSQL 15+
-- Docker (可选)
-
-### 本地开发环境搭建
-
-1. **后端设置**
-   ```bash
-   # 进入后端目录
-   cd backend
-
-   # 安装依赖
-   pip install -r requirements.txt
-
-   # 创建 PostgreSQL 数据库
-   psql -U postgres
-   CREATE DATABASE fastapi_react;
-   \q
-
-   # 运行数据库迁移
-   psql -U postgres -d fastapi_react -f sql/create_tables.sql
-
-   # 配置环境变量
-   # 编辑 .env 文件，设置数据库连接信息
-   # 示例:
-   DATABASE_URL=postgresql://fastapi:123456@localhost:5432/fastapi_react
-
-   # 启动后端服务器
-   uvicorn main:app --reload --port 5000
-   ```
-
-2. **前端设置**
-   ```bash
-   # 进入前端目录
-   cd frontend
-
-   # 安装依赖
-   npm install
-
-   # 启动开发服务器
-   npm run dev
-   ```
-
-### Docker 环境搭建
-
-1. **配置说明**
-   ```bash
-   # docker-compose.yml 已配置以下端口:
-   # - 前端: 3000
-   # - 后端: 5000
-   # - PostgreSQL: 5433
-   ```
-
-2. **构建和运行**
-   ```bash
-   # 构建并启动所有服务
-   docker-compose up --build
-
-   # 停止所有服务
-   docker-compose down
-   ```
-
-## 访问应用
-
-### 本地开发环境
-- 前端: http://localhost:5173
-- 后端 API: http://localhost:5000
-- 数据库: localhost:5432
-
-### Docker 环境
-- 前端: http://localhost:3000
-- 后端 API: http://localhost:5000
-- 数据库: localhost:5433
-
-## 项目结构
-```
-fastapi_react_admin/
-├── backend/
-│   ├── users/           # 用户管理
-│   ├── sql/            # 数据库脚本
-│   └── main.py         # FastAPI 应用
-├── frontend/
-│   ├── src/
-│   │   ├── components/ # React 组件
-│   │   ├── pages/      # 页面组件
-│   │   └── store/      # Redux 存储
-│   └── package.json
-└── docker-compose.yml
+```text
+content/docs/<locale>/   文档（Markdown，数字前缀控制排序）
+content/blog/<locale>/   博客（Markdown）
+src/config.ts            站点名称、链接、默认主题
+src/app/globals.css      设计变量（颜色/圆角/字体）+ Markdown 样式
+src/i18n/                语言配置与词典（en.ts / zh.ts）
+src/app/[locale]/        所有页面
+src/components/          组件
 ```
 
-## 开发说明
+## 新建网站时要改的地方
 
-- 后端使用 FastAPI 和 PostgreSQL
-- 前端使用 React、Redux Toolkit 和 Vite
-- 身份认证使用 JWT 令牌
-- 基于角色的访问控制 (0 表示普通用户, 1 表示管理员)
+1. `src/config.ts` — 名称、网址、GitHub 链接
+2. `src/app/globals.css` — `--primary` 等颜色变量
+3. `src/components/ui/logo.tsx` 与 `public/favicon.svg` — Logo
+4. `src/i18n/dictionaries/*.ts` — 页面文案
+5. `content/` — 文档与博客
 
-## 常见问题解决
+更多说明见站内文档 `/zh/docs`。
 
-1. **端口冲突**
-   - 本地 PostgreSQL 冲突时，可在 docker-compose.yml 中修改 Docker 的 PostgreSQL 端口
-   - 默认端口：本地 5432，Docker 5433
+## License
 
-2. **数据库连接问题**
-   - 确认 PostgreSQL 服务正在运行
-   - 检查 .env 文件中的连接信息
-   - 确保数据库已创建
-
-3. **CORS 问题**
-   - 开发环境允许所有来源
-   - 生产环境需配置具体的来源
+MIT

@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+ * Design tokens — edit these to re-brand the whole site.
+ * ------------------------------------------------------------------ */
+:root {
+  /* Monochrome: black on white. */
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 3.9%);
+  --card: hsl(0 0% 100%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 3.9%);
+  --primary: hsl(0 0% 9%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(0 0% 96.1%);
+  --secondary-foreground: hsl(0 0% 9%);
+  --muted: hsl(0 0% 96.1%);
+  --muted-foreground: hsl(0 0% 45.1%);
+  --accent: hsl(0 0% 96.1%);
+  --accent-foreground: hsl(0 0% 9%);
+  --border: hsl(0 0% 91%);
+  --input: hsl(0 0% 89.8%);
+  --ring: hsl(0 0% 3.9%);
+  --glow: hsl(0 0% 0% / 0.12);
+  --radius: 0.5rem;
+  --header-height: 4rem;
+}
+
+.dark {
+  /* Monochrome: white on (near) black. */
+  --background: hsl(0 0% 3.5%);
+  --foreground: hsl(0 0% 98%);
+  --card: hsl(0 0% 5.5%);
+  --popover: hsl(0 0% 6%);
+  --popover-foreground: hsl(0 0% 98%);
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(0 0% 9%);
+  --secondary: hsl(0 0% 14.9%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(0 0% 14.9%);
+  --muted-foreground: hsl(0 0% 63.9%);
+  --accent: hsl(0 0% 14.9%);
+  --accent-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 14.9%);
+  --input: hsl(0 0% 16%);
+  --ring: hsl(0 0% 83.1%);
+  --glow: hsl(0 0% 100% / 0.07);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Pure neutral greys: replaces Tailwind's blue-tinted gray, and dark-* surfaces. */
+  --color-gray-50: oklch(98.5% 0 0);
+  --color-gray-100: oklch(97% 0 0);
+  --color-gray-200: oklch(92.2% 0 0);
+  --color-gray-300: oklch(87% 0 0);
+  --color-gray-400: oklch(70.8% 0 0);
+  --color-gray-500: oklch(55.6% 0 0);
+  --color-gray-600: oklch(43.9% 0 0);
+  --color-gray-700: oklch(37.1% 0 0);
+  --color-gray-800: oklch(26.9% 0 0);
+  --color-gray-900: oklch(20.5% 0 0);
+  --color-gray-950: oklch(14.5% 0 0);
+  --color-dark-700: oklch(30% 0 0);
+  --color-dark-800: oklch(22% 0 0);
+  --color-dark-900: oklch(15% 0 0);
+  --color-dark-950: oklch(9% 0 0);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+/* Large soft glow behind hero mockups. */
+@utility glow {
+  box-shadow: 0 0 1000px 0 var(--glow);
+}
+
+/* Scroll-reveal: hidden until <Reveal> marks it shown (only when JS runs). */
+.js [data-reveal]:not([data-shown]) {
+  opacity: 0;
+}
+
+/* Smooth cross-fade when switching theme (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Markdown (docs & blog) — mirrors the original MDX renderer styles.
+ * ------------------------------------------------------------------ */
+.prose {
+  @apply text-base leading-7 text-gray-700 dark:text-gray-300;
+}
+.prose h1 {
+  @apply mt-14 text-4xl font-bold text-foreground;
+}
+.prose h2 {
+  @apply mt-12 mb-4 scroll-mt-24 border-t border-gray-100 pt-6 text-2xl font-semibold tracking-tight text-foreground first:mt-0 first:border-0 first:pt-0 lg:text-3xl dark:border-dark-800;
+}
+.prose h3 {
+  @apply mt-10 mb-2 scroll-mt-24 text-xl font-semibold text-foreground;
+}
+.prose h4 {
+  @apply mt-8 text-lg font-semibold text-foreground;
+}
+.prose :is(h2, h3) > a.anchor {
+  @apply ml-2 text-primary no-underline opacity-0 transition-opacity;
+}
+.prose :is(h2, h3):hover > a.anchor {
+  @apply opacity-100;
+}
+.prose p {
+  @apply mt-2 mb-4;
+}
+.prose a {
+  @apply font-medium text-foreground underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-foreground dark:decoration-gray-600;
+}
+.prose strong {
+  @apply font-semibold text-foreground;
+}
+.prose ul {
+  @apply my-4 list-disc pl-6 marker:text-gray-400;
+}
+.prose ol {
+  @apply my-4 list-decimal pl-6 marker:font-medium;
+}
+.prose li {
+  @apply my-1.5;
+}
+.prose blockquote {
+  @apply my-6 rounded-r-md border-l-4 border-primary bg-primary/5 px-6 py-4 font-medium text-gray-600 dark:text-gray-200;
+}
+.prose blockquote p {
+  @apply m-0;
+}
+.prose hr {
+  @apply my-10 border-gray-100 dark:border-dark-800;
+}
+.prose img {
+  @apply rounded-md;
+}
+.prose table {
+  @apply my-6 w-full border-collapse text-sm;
+}
+.prose th {
+  @apply border-b border-gray-200 px-3 py-2 text-left font-semibold text-foreground dark:border-dark-700;
+}
+.prose td {
+  @apply border-b border-gray-100 px-3 py-2 dark:border-dark-800;
+}
+.prose :not(pre) > code {
+  @apply mx-0.5 rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 font-mono text-[0.85em] font-semibold text-gray-800 dark:border-dark-800 dark:bg-dark-900 dark:text-gray-100;
+}
+.prose pre {
+  @apply relative my-6 overflow-x-auto rounded-lg border border-gray-100 bg-gray-50 p-4 font-mono text-sm leading-6 text-gray-800 md:p-5 dark:border-dark-800 dark:bg-dark-900 dark:text-gray-200;
+}
+.prose pre[data-lang]::before {
+  content: attr(data-lang);
+  @apply absolute top-2 right-3 font-sans text-[0.7rem] font-medium tracking-wide text-gray-400 uppercase transition-opacity;
+}
+.prose pre:hover::before {
+  @apply opacity-0;
+}
+
+/* Line-chart "draw" animation (SVG paths with pathLength="1"). */
+@theme {
+  --animate-draw: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
